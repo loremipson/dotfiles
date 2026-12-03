@@ -30,6 +30,7 @@ stow_packages=(
   tmux
   vicinae
   workmux
+  worktrunk
   yazi
   zsh
 )
@@ -336,7 +337,7 @@ step_rex() {
       git clone --depth 1 "git@github.com:$line.git" "$dest"
       ok "$repo"
     fi
-  done < "$plugins_file"
+  done <"$plugins_file"
 }
 
 step_shell() {

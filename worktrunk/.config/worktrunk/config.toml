@@ -1,0 +1,2 @@
+[pre-start]
+copy-env = "rsync -a --ignore-existing --prune-empty-dirs --include='*/' --include='.env*' --exclude='*' {{ primary_worktree_path }}/ {{ worktree_path }}/"
