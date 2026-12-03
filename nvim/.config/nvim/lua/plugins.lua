@@ -233,6 +233,13 @@ local plugins = {
     end,
   },
   {
+    'smnatale/remark.nvim',
+    cond = not is_vscode,
+    config = function()
+      require('plugin-configs.remark').setup()
+    end,
+  },
+  {
     'lewis6991/gitsigns.nvim',
     cond = not is_vscode,
     config = function()

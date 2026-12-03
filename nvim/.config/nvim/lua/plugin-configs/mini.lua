@@ -75,7 +75,7 @@ function M.clue()
       { mode = 'n', keys = '<Leader>u', desc = '+Utilities' },
       { mode = 'n', keys = '<Leader>o', desc = '+OpenCode' },
       { mode = 'n', keys = '<Leader>r', desc = '+Rust' },
-      { mode = 'n', keys = '<Leader>z', desc = '+Diff' },
+      { mode = { 'n', 'x' }, keys = '<Leader>z', desc = '+Diff / Review' },
     },
     window = {
       delay = 300,

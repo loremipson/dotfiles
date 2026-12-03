@@ -44,6 +44,7 @@ git clone git@github.com:loremipson/nvim.git ~/.config
 - Linting via lsp — Auto supports oxlint -> biome -> eslint
 - Git signs
 - Multi-file diff review via zdiff.nvim
+- Review comments and clipboard export via remark.nvim
 - Tmux pane navigation via Navigator.nvim
 - Vim motion habit training via hardtime.nvim
 - Diagnostics via tiny-inline-diagnostic.nvim, with Snacks picker overviews
@@ -121,6 +122,22 @@ The picker live-previews each theme against your current buffer as you browse. Y
 | ------------ | ------------------- |
 | `<leader>zd` | Zdiff (uncommitted) |
 | `<leader>zD` | Zdiff (vs main)     |
+
+Inside zdiff, use `<Tab>` to expand or collapse a file, `<CR>` to open its
+source, `R` to refresh, and `q` to close the diff. The diff buffer is non-editable.
+
+### Review comments
+
+| Key          | Action                               |
+| ------------ | ------------------------------------ |
+| `<leader>zc` | Comment on the line or visual selection |
+| `<leader>zf` | Comment on the whole file            |
+| `<leader>zy` | Copy the review to the clipboard     |
+
+In zdiff, press `<CR>` to jump to the source before commenting.
+Use `:RemarkView` to preview the review, `:RemarkComments` to jump to a comment,
+and `:RemarkClear` to clear comments. `:RemarkExport github` copies a GitHub CLI
+command for creating a pending PR review without running it.
 
 ### Toggles
 
