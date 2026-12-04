@@ -45,7 +45,7 @@ git clone git@github.com:loremipson/nvim.git ~/.config
 - Git signs
 - Multi-file diff review via zdiff.nvim
 - Review comments and clipboard export via remark.nvim
-- Tmux pane navigation via Navigator.nvim
+- Rex pane navigation via rex-navigator.nvim
 - Vim motion habit training via hardtime.nvim
 - Diagnostics via tiny-inline-diagnostic.nvim, with Snacks picker overviews
 - Code actions via tiny-code-action.nvim with Snacks picker integration

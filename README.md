@@ -18,7 +18,8 @@ The install script will:
 5. Rebuild bat's theme cache
 6. Install language runtimes with [mise](https://mise.jdx.dev)
 7. Install [TPM](https://github.com/tmux-plugins/tpm) and the tmux plugins
-8. Set zsh as the default shell if it isn't already
+8. Install Rex plugins
+9. Set zsh as the default shell if it isn't already
 
 ## Post-install
 
@@ -34,6 +35,7 @@ The install script is safe to run again whenever. If a step fails, the rest stil
 ```shell
 ./install                     # everything
 ./install mise tpm            # just these steps
+./install mise rex            # just these steps
 ./install stow git yazi       # just these packages (package names go after "stow")
 ./install --backup stow git   # move existing files out of the way, then stow
 ```
@@ -69,6 +71,10 @@ node = "24"
 pnpm = "11"
 ```
 
+## Rex and worktrunk
+
+I use Rex for terminal sessions and [worktrunk](https://worktrunk.dev) for Git worktrees. Rex config and plugins live in `rex/.config/rex/`, and worktrunk hooks live in `worktrunk/.config/worktrunk/config.toml`.
+
 ## Time Tracking (optional)
 
 Tmux hooks can log session activity to [Timewarrior](https://timewarrior.net/) so time is tracked per tmux session. This is off by default, since it's only useful for specific situations, not every machine.
@@ -86,28 +92,3 @@ To enable it:
 2. Reload tmux config or restart the server.
 
 Each tmux session name becomes a Timewarrior tag. View tracked time with `timew summary :all` or `timew day`.
-
-## Workmux
-
-This configuration uses [workmux](https://github.com/raine/workmux) to manage Git worktrees and their associated tmux sessions.
-
-There are two supported workflows:
-
-- **Git** — the default, for repositories using normal Git branches.
-- **Graphite** — for repositories where Graphite owns the branch/stack topology and workmux owns the worktrees.
-
-The workflow can be selected in `~/.tmux.conf.local`:
-
-```tmux
-set -g @workflow "graphite"
-```
-
-If no Graphite workflow is configured, the normal Git/workmux workflow is used.
-
-Open the workmux menu with:
-
-```text
-prefix + w
-```
-
-Use the menu's `help` entry or run `man dotfiles-workmux` for the full Git and Graphite workflows.
