@@ -1,9 +1,9 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
-  "theme": "dark-ansi",
-  "outputStyle": "Concise",
-  "attribution": { "commit": "", "pr": "" },
-  "statusLine": { "type": "command", "command": "bash ~/.claude/statusline.sh" },
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
   "permissions": {
     "allow": [
       "Bash(rg *)",
@@ -15,7 +15,10 @@
       "Bash(gt parent *)",
       "Bash(gt children *)"
     ],
-    "deny": ["Bash(rm *)", "Bash(rmdir *)"],
+    "deny": [
+      "Bash(rm *)",
+      "Bash(rmdir *)"
+    ],
     "ask": [
       "Bash(git commit *)",
       "Bash(git -C * commit *)",
@@ -35,9 +38,27 @@
     ]
   },
   "hooks": {
-    "PreCompact": [{ "matcher": "", "hooks": [{ "type": "command", "command": "bd prime" }] }],
+    "PreCompact": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bd prime"
+          }
+        ]
+      }
+    ],
     "SessionStart": [
-      { "matcher": "", "hooks": [{ "type": "command", "command": "bd prime" }] },
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bd prime"
+          }
+        ]
+      },
       {
         "hooks": [
           {
@@ -48,14 +69,43 @@
         ]
       }
     ],
-    "SubagentStart": [{ "hooks": [{ "type": "command", "command": "bash ~/.claude/statusline.sh agent start" }] }],
-    "SubagentStop": [{ "hooks": [{ "type": "command", "command": "bash ~/.claude/statusline.sh agent stop" }] }]
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/statusline.sh agent start"
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/statusline.sh agent stop"
+          }
+        ]
+      }
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "bash ~/.claude/statusline.sh"
   },
   "enabledPlugins": {
     "ponytail@ponytail": true,
     "typescript-lsp@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
-    "ponytail": { "source": { "source": "github", "repo": "DietrichGebert/ponytail" } }
-  }
+    "ponytail": {
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail"
+      }
+    }
+  },
+  "outputStyle": "Concise",
+  "theme": "dark-ansi"
 }
