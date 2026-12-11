@@ -1,6 +1,5 @@
-require 'options'
-require 'keymaps'
-require 'autocommands'
+require 'config.options'
+require 'config.keymaps'
+require 'config.autocmds'
 require 'plugins'
-require 'status'
-
+require 'config.statusline'

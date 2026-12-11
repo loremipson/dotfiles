@@ -15,7 +15,7 @@ end
 function M.open()
   local name = api.nvim_buf_get_name(0)
   local path = name == '' and '[No Name]' or fn.fnamemodify(name, ':~')
-  local branch = vim.b.gitsigns_head or ''
+  local branch = (vim.b.minigit_summary or {}).head_name or ''
   local clients = vim.lsp.get_clients({ bufnr = 0 })
   lsp_roles.sorted(clients)
 

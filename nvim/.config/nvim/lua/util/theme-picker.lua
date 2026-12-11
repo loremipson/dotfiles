@@ -20,7 +20,7 @@ local function is_builtin_only(name)
 end
 
 -- Derive a group label from the plugin directory the colors/ file lives in
--- (e.g. .../lazy/kanso.nvim/colors/kanso-ink.lua -> "kanso.nvim")
+-- (e.g. .../opt/kanso.nvim/colors/kanso-ink.lua -> "kanso.nvim")
 local function runtime_group(name)
   local files = vim.api.nvim_get_runtime_file('colors/' .. name .. '.{vim,lua}', false)
   local f = files[1]
@@ -86,22 +86,10 @@ local function black_metal_entries()
   return entries
 end
 
--- We can't rely on nvim_get_runtime_file here: base46 is lazy-loaded with
--- no trigger, and a lazy plugin's own directory only lands on the
--- runtimepath once something has actually require()'d it
 local function discover_base46_themes()
-  local plugin_dir
-  local ok, lazy_config = pcall(require, 'lazy.core.config')
-  if ok and lazy_config.plugins.base46 then
-    plugin_dir = lazy_config.plugins.base46.dir
-  else
-    plugin_dir = vim.fn.stdpath 'data' .. '/lazy/base46'
-  end
-
-  local names = {}
-  for _, f in ipairs(vim.fn.glob(plugin_dir .. '/lua/base46/themes/*.lua', false, true)) do
-    table.insert(names, vim.fn.fnamemodify(f, ':t:r'))
-  end
+  local names = vim.tbl_map(function(f)
+    return vim.fn.fnamemodify(f, ':t:r')
+  end, vim.api.nvim_get_runtime_file('lua/base46/themes/*.lua', true))
   table.sort(names)
   return names
 end
@@ -228,95 +216,49 @@ end
 
 function M.pick()
   local original = vim.g.colors_name
-  -- Also snapshot the active theme entry so we can fully restore plugin state.
   local original_entry = _by_name[original]
-  local confirmed = false
-
-  -- Read the persisted name once at open time so the indicator is stable
-  -- while browsing. Falls back to the raw colorscheme name if no file exists.
-  local saved_name = original
   local ok, lines = pcall(vim.fn.readfile, state_file)
-  if ok and lines and lines[1] and lines[1] ~= '' then
-    saved_name = lines[1]
+  local saved_name = ok and lines[1] or original
+
+  local items = vim.tbl_map(function(t)
+    local active = t.text == saved_name
+    -- the group is part of the text, so typing "base46" narrows to that pack
+    return { text = string.format('%s %-24s %s', active and '●' or ' ', t.group, t.text), name = t.text }
+  end, M.themes)
+
+  -- live preview: apply the theme as the cursor moves through the list
+  local function step(delta)
+    return function()
+      local m = MiniPick.get_picker_matches()
+      if not m or #m.all_inds == 0 then
+        return
+      end
+      local ind = m.all_inds[(vim.fn.index(m.all_inds, m.current_ind) + delta) % #m.all_inds + 1]
+      MiniPick.set_picker_match_inds({ ind }, 'current')
+      apply_theme(_by_name[items[ind].name])
+    end
   end
 
-  -- Use the current buffer's file for the preview pane so you see your own
-  -- code syntax-highlighted in each theme as you browse. Falls back to no
-  -- preview if the current buffer has no associated file (scratch, etc.).
-  local preview_file = vim.api.nvim_buf_get_name(0)
-  local has_file = preview_file ~= ''
-
-  Snacks.picker.pick {
-    title = '  Themes',
-    preview = has_file and 'file' or false,
-    items = vim.tbl_map(function(t)
-      return {
-        -- `text` is what plain, unprefixed typing matches against, so
-        -- folding the group in here means typing "base46" or "kanso" alone
-        -- narrows straight to that plugin's themes. `name` keeps the pure
-        -- theme identifier around for lookups/display, since `text` is no
-        -- longer just that.
-        text = t.group .. ' ' .. t.text,
-        name = t.text,
-        group = t.group,
-        file = has_file and preview_file or nil,
-      }
-    end, M.themes),
-
-    -- Themes are pre-sorted by group (see table.sort above), so items from
-    -- the same plugin already sit together -- this just labels each line.
-    -- Deliberately not trying to print a header only once per group: the
-    -- picker may re-render items out of viewport order while scrolling, and
-    -- state tracked across format() calls would get out of sync with that.
-    format = function(item)
-      local active = item.name == saved_name
-      return {
-        { active and '● ' or '  ', active and 'Special' or 'Comment' },
-        { string.format('%-24s', item.group), 'Comment' },
-        { item.name, active and 'Special' or 'Normal' },
-      }
-    end,
-
-    -- Live preview as the cursor moves through the list.
-    on_change = function(_, item)
-      if item then
-        local entry = _by_name[item.name]
-        if entry then
-          apply_theme(entry)
-        end
-      end
-    end,
-
-    confirm = function(picker, item)
-      confirmed = true
-      picker:close()
-      if item then
-        local entry = _by_name[item.name]
-        if entry then
-          apply_theme(entry)
-          M.save(item.name)
-        end
-      else
-        -- Confirmed with no selection — restore original.
-        if original_entry then
-          apply_theme(original_entry)
-        else
-          pcall(vim.cmd.colorscheme, original)
-        end
-      end
-    end,
-
-    -- Escape / q without confirming — restore the original theme.
-    on_close = function()
-      if not confirmed then
-        if original_entry then
-          apply_theme(original_entry)
-        else
-          pcall(vim.cmd.colorscheme, original)
-        end
-      end
-    end,
+  local chosen = MiniPick.start {
+    source = { name = 'Themes', items = items, choose = function() end },
+    mappings = {
+      move_down = '',
+      move_up = '',
+      theme_next = { char = '<C-n>', func = step(1) },
+      theme_prev = { char = '<C-p>', func = step(-1) },
+      theme_down = { char = '<Down>', func = step(1) },
+      theme_up = { char = '<Up>', func = step(-1) },
+    },
   }
+
+  if chosen then
+    apply_theme(_by_name[chosen.name])
+    M.save(chosen.name)
+  elseif original_entry then
+    apply_theme(original_entry)
+  else
+    pcall(vim.cmd.colorscheme, original)
+  end
 end
 
 return M
