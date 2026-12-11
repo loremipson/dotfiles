@@ -8,7 +8,7 @@ local map = vim.keymap.set
 -- mini.diff: change signs and +/~/- counts; mini.git: branch name and :Git (mini.nvim is added in plugins/ui.lua)
 require('mini.diff').setup { view = { style = 'sign', signs = { add = '┃', change = '┃', delete = '_' } } }
 require('mini.git').setup()
-map('n', '<leader>zi', MiniDiff.toggle_overlay, { desc = 'Toggle inline diff' })
+map('n', '<leader>gi', MiniDiff.toggle_overlay, { desc = 'Toggle inline diff' })
 
 -- inline blame for the cursor line; blames the buffer's text so unsaved edits don't shift lines
 local blame_ns = vim.api.nvim_create_namespace 'inline_blame'
@@ -67,11 +67,11 @@ require('diffbandit').setup {
   actions = { keys = { toggle_stage = '<leader>gs' } },
   git = { panel = { width = 30, view = 'tree' } },
 }
-map('n', '<leader>zd', '<cmd>DiffBanditGit<cr>', { desc = 'Diff (uncommitted)' })
-map('n', '<leader>zD', '<cmd>DiffBanditGit --base main<cr>', { desc = 'Diff (vs main)' })
-map('n', '<leader>zp', '<cmd>DiffBanditCommitPanel<cr>', { desc = 'Commit panel' })
+map('n', '<leader>gd', '<cmd>DiffBanditGit<cr>', { desc = 'Diff (uncommitted)' })
+map('n', '<leader>gD', '<cmd>DiffBanditGit --base main<cr>', { desc = 'Diff (vs main)' })
+map('n', '<leader>gp', '<cmd>DiffBanditCommitPanel<cr>', { desc = 'Commit panel' })
 
 -- remark: review comments
-map({ 'n', 'x' }, '<leader>zc', '<cmd>RemarkComment<cr>', { desc = 'Remark on line or selection' })
-map('n', '<leader>zf', '<cmd>RemarkComment!<cr>', { desc = 'Remark on file' })
-map('n', '<leader>zy', '<cmd>RemarkDone<cr>', { desc = 'Copy review to clipboard' })
+map({ 'n', 'x' }, '<leader>gc', '<cmd>RemarkComment<cr>', { desc = 'Remark on line or selection' })
+map('n', '<leader>gf', '<cmd>RemarkComment!<cr>', { desc = 'Remark on file' })
+map('n', '<leader>gy', '<cmd>RemarkDone<cr>', { desc = 'Copy review to clipboard' })

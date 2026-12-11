@@ -44,7 +44,7 @@ clue.setup {
     { mode = 'n', keys = '<Leader>u', desc = '+Utilities' },
     { mode = 'n', keys = '<Leader>o', desc = '+OpenCode' },
     { mode = 'n', keys = '<Leader>r', desc = '+Rust' },
-    { mode = { 'n', 'x' }, keys = '<Leader>z', desc = '+Diff / Review' },
+    { mode = { 'n', 'x' }, keys = '<Leader>g', desc = '+Git / Review' },
   },
   window = { delay = 300, config = { width = 'auto' } },
 }

@@ -119,22 +119,24 @@ The picker previews each theme on your current buffer as you move through the li
 
 | Key          | Action              |
 | ------------ | ------------------- |
-| `<leader>zd` | Diff (uncommitted)  |
-| `<leader>zD` | Diff (vs main)      |
-| `<leader>zp` | Commit panel        |
-| `<leader>zi` | Toggle inline diff  |
+| `<leader>gd` | Diff (uncommitted)  |
+| `<leader>gD` | Diff (vs main)      |
+| `<leader>gp` | Commit panel        |
+| `<leader>gi` | Toggle inline diff  |
 
-Inside a diff, `]c`/`[c` jump between hunks, `]f`/`[f` between files, `C` opens
-the commit panel, `g?` shows help, and `q` closes. In the commit panel, `<Space>`
-stages a file, `cc` writes the commit message, and `t` toggles list/tree view.
+Inside a diff, `<leader>gs` stages or unstages a hunk, `]c`/`[c` jump between
+hunks, `]f`/`[f` between files, `C` opens the commit panel, `g?` shows help, and
+`q` closes. Hunk staging avoids `<Space>` so leader shortcuts still work.
+In the commit panel, `<Space>` stages a file, `cc` writes the commit message,
+and `t` toggles list/tree view.
 
 ### Review comments
 
 | Key          | Action                               |
 | ------------ | ------------------------------------ |
-| `<leader>zc` | Comment on the line or visual selection |
-| `<leader>zf` | Comment on the whole file            |
-| `<leader>zy` | Copy the review to the clipboard     |
+| `<leader>gc` | Comment on the line or visual selection |
+| `<leader>gf` | Comment on the whole file            |
+| `<leader>gy` | Copy the review to the clipboard     |
 
 The right side of a diff is the real file, so you can comment on it directly.
 Use `:RemarkView` to preview the review, `:RemarkComments` to jump to a comment,
