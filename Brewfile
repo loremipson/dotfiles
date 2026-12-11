@@ -34,6 +34,7 @@ brew "zsh-system-clipboard"
 brew "zsh-patina"
 brew "deja"
 
+cask "claude-code"
 cask "figma"
 cask "aerospace"
 cask "ghostty"
