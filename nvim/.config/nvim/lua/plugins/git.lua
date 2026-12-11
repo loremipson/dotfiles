@@ -63,7 +63,10 @@ map('n', '<leader>tb', function()
 end, { desc = 'Toggle inline blame' })
 
 -- diffbandit: multi-file diff review and commit panel
-require('diffbandit').setup { git = { panel = { width = 30, view = 'tree' } } }
+require('diffbandit').setup {
+  actions = { keys = { toggle_stage = '<leader>gs' } },
+  git = { panel = { width = 30, view = 'tree' } },
+}
 map('n', '<leader>zd', '<cmd>DiffBanditGit<cr>', { desc = 'Diff (uncommitted)' })
 map('n', '<leader>zD', '<cmd>DiffBanditGit --base main<cr>', { desc = 'Diff (vs main)' })
 map('n', '<leader>zp', '<cmd>DiffBanditCommitPanel<cr>', { desc = 'Commit panel' })
