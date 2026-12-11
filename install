@@ -18,6 +18,7 @@ stow_packages=(
   agents
   atuin
   bat
+  claude
   ghostty
   git
   mise
@@ -149,7 +150,9 @@ stow_conflicts() {
     rel=${rel#./}
     target="$HOME/$rel"
     [[ -e $target || -L $target ]] || continue
-    [[ "$(realpath "$target" 2>/dev/null)" == "$(realpath "$script_dir/$pkg/$rel" 2>/dev/null)" ]] && continue
+    # A link resolving to the same file isn't enough: the package file may itself be a link, so stow must own it.
+    [[ "$(realpath "$target" 2>/dev/null)" == "$(realpath "$script_dir/$pkg/$rel" 2>/dev/null)" ]] \
+      && { [[ ! -L $target ]] || [[ "$(readlink "$target")" == *"$pkg/$rel" ]]; } && continue
     printf '%s\n' "$target"
   done < <(
     cd "$pkg" &&
@@ -178,6 +181,9 @@ step_stow() {
       warn "$pkg: no such package folder in the repo, skipping"
       continue
     fi
+
+    # Without this, stow links the whole ~/.claude into the repo, and Claude Code keeps its history there.
+    [[ $pkg == claude ]] && mkdir -p "$HOME/.claude"
 
     conflicts=()
     while IFS= read -r f; do conflicts+=("$f"); done < <(stow_conflicts "$pkg")
@@ -218,17 +224,14 @@ link_into() {
   ln -s "$target" "$link"
 }
 
-# Claude Code doesn't read ~/.agents, so this links the shared rules and
-# skills into ~/.claude. It isn't a stow package: if ~/.claude didn't exist
-# yet, stow would link the whole folder into this repo, and Claude Code keeps
-# its history and caches there. ~/.claude/skills also holds skills managed by
-# other tools (rex, synced), so each skill gets its own link.
+# Claude Code doesn't read ~/.agents. The claude stow package links AGENTS.md
+# as CLAUDE.md; this links each skill on its own, because ~/.claude/skills also
+# holds skills managed by other tools (rex, synced).
 step_claude() {
   local agents="$script_dir/agents/.agents" skills="$HOME/.claude/skills"
   local dir name link linked=0
 
   mkdir -p "$skills"
-  link_into "$HOME/.claude/CLAUDE.md" "$agents/AGENTS.md" && ok "CLAUDE.md -> AGENTS.md"
 
   for dir in "$agents"/skills/*/; do
     name="$(basename "$dir")"
@@ -238,8 +241,6 @@ step_claude() {
     link_into "$skills/$name" "${dir%/}" && linked=$((linked + 1))
   done
   ok "$linked skills linked into $skills"
-
-  link_into "$HOME/.claude/statusline.sh" "$script_dir/claude/statusline.sh" && claude_settings
 
   # Drop links to skills that have since been removed from this repo.
   for link in "$skills"/*; do
@@ -257,28 +258,6 @@ step_claude() {
     claude plugin marketplace add DietrichGebert/ponytail >/dev/null || fail "couldn't add the ponytail marketplace"
   fi
   claude plugin install ponytail@ponytail >/dev/null && ok "ponytail plugin installed"
-}
-
-# Claude Code rewrites settings.json itself, so it can't be a link. This sets
-# only the status line and the hooks that feed its agent count.
-claude_settings() {
-  local file="$HOME/.claude/settings.json" tmp
-  [[ -s $file ]] || echo '{}' >"$file"
-  tmp="$(mktemp)"
-  if jq --arg sl 'bash ~/.claude/statusline.sh' '
-    def hook($event; $arg):
-      .hooks[$event] = [(.hooks[$event] // [])[] | select(all(.hooks[]?; .command | contains("statusline.sh") | not))]
-        + [{hooks: [{type: "command", command: "\($sl) agent \($arg)"}]}];
-    .statusLine = {type: "command", command: $sl}
-    | hook("SubagentStart"; "start")
-    | hook("SubagentStop"; "stop")
-  ' "$file" >"$tmp"; then
-    cat "$tmp" >"$file"
-    ok "status line set in $file"
-  else
-    fail "couldn't update $file" "./install claude"
-  fi
-  rm -f "$tmp"
 }
 
 # Shared git settings are stowed to ~/.config/git/config. ~/.gitconfig is the
