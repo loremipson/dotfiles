@@ -41,6 +41,7 @@ Ponytail is on for code size and reuse. Beyond it:
 
 - When adding a dependency, change only that package, keep lockfile changes to what it needs, and check its maintenance and install scripts.
 - Leave unrelated dependencies at their current versions.
+- Icons must use the project's shared icon components, never inline SVGs in feature code. Search the icon catalog first; if none fits, add a shared icon following the project's sizing, color, accessibility, export, and gallery conventions. Before finishing, inspect added SVG markup in the diff and confirm icon artwork lives only in shared icon files.
 
 ## Prose
 
