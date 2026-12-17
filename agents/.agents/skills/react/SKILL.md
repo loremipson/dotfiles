@@ -20,7 +20,7 @@ An Effect synchronizes React with something outside React: the DOM, a browser AP
 | run once on app start | module scope or the app entry |
 | reset state when a prop changes | a `key` on the component |
 
-Every Effect returns a cleanup that undoes its setup, survives Strict Mode's double run, and lists every dependency. When the dependency list is inconvenient, restructure: move the object inside the Effect, hoist stable logic out of the component, or split the Effect. The Hooks lint rule stays on.
+Every Effect survives Strict Mode's double run and lists every dependency. Return cleanup when setup creates a resource, subscription, or other work that needs undoing. Synchronization with nothing to undo, such as setting `document.title`, needs no cleanup. When the dependency list is inconvenient, restructure: move the object inside the Effect, hoist stable logic out of the component, or split the Effect. The Hooks lint rule stays on.
 
 ## State
 

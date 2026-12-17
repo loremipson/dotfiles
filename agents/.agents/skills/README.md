@@ -10,7 +10,7 @@ The ponytail plugin covers code size, reuse, dependencies, `/ponytail-review`, a
 | `react`              | auto                      | Effects, state ownership, memoization, component APIs, a11y |
 | `comments`           | auto                      | when a comment earns its place                              |
 | `unslop`             | auto                      | prose without AI tells                                      |
-| `git-workflow`       | auto                      | never commit, commit-preparation summary                    |
+| `git-workflow`       | auto                      | explicit Git authorization, commit-preparation summary      |
 | `diagnose`           | auto                      | hard bugs and perf regressions                              |
 | `tdd`                | auto                      | test-first, agreed seams                                    |
 | `verify`             | auto                      | proving work before calling it done                         |

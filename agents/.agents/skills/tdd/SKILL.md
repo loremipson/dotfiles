@@ -15,6 +15,8 @@ A **seam** is the public boundary you observe behavior through: a server functio
 
 Follow the repo's existing split between unit and integration tests. Read its testing doc first if it has one, like `docs/agents/testing.md`. Anything touching the database runs against a real test database, not a mocked client.
 
+Before running database tests, confirm the resolved connection targets a disposable test database isolated from production and other users' data. A variable named `TEST_DATABASE_URL` is not proof. If isolation cannot be established, stop and ask for a safe target. Follow `verify`'s safety gate for other side effects.
+
 ## The loop
 
 1. Write one failing test for the next behavior at an agreed seam. Run it and watch it fail for the right reason.

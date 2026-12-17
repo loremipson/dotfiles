@@ -50,3 +50,5 @@ Behavior lines are what `spec-review` checks against later, so each one must be 
 ## 4. Write the brief
 
 Below the spec, in the reply, write the prompt you'd paste into a fresh agent session. It points at the spec file instead of repeating it. It says what to build first, which skills to load (`tdd`, `verify`), the commands that must pass before it reports back, and that it ends with the commit-preparation summary from `git-workflow`.
+
+If an open question blocks implementation, mark the spec **Blocked** at the top and name the blocking question. The brief's next action is to resolve it with the user, not guess or implement the blocked work. Independent, agreed work may proceed only when the brief names it and explains why it does not depend on the unresolved decision.

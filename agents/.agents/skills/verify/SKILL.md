@@ -7,6 +7,10 @@ description: Prove a change works before calling it done, and find what it could
 
 "It compiles" and an agent's own summary are claims, not proof. Check the real artifact.
 
+## Safety gate
+
+Before running a check, inspect its target and side effects. Run destructive checks only in a confirmed isolated, disposable test environment. Live payments, real emails, deployments, and production writes require explicit user authorization for the action and target; a request to verify is not that authorization. If safety or authorization is unclear, stop before the side effect, ask for a safe target or permission, and mark the claim unproven. Keep credentials out of commands and output.
+
 ## 1. Restate the claim
 
 Write down what the change is supposed to do, in observable terms: "a member who deletes their account can't log back in, and their posts still show as [deleted]." Pull it from the spec, the brief, or the agent's summary. When checking a summary, list each claim it makes as its own line.
