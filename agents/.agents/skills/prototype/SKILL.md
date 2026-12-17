@@ -29,7 +29,8 @@ One self-contained HTML file the user can open directly. Free-play buttons fire 
 - Clearly throwaway. Keep it near the code it's for, named so nobody mistakes it for production.
 - One command or one file to run.
 - State in memory. If persistence is the question, use a scratch database named as a prototype.
-- No tests, no polish, no abstractions. Error handling only where it keeps the thing running.
+- No production test suite, polish, or abstractions. Error handling only where it keeps the thing running.
+- Run a smoke check that the prototype starts and demonstrates the intended question. For non-trivial logic, keep one small test or assert-based self-check. Follow `verify`'s safety gate and report what was checked and what remains unproven.
 
 ## When it's answered
 

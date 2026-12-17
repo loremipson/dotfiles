@@ -11,7 +11,7 @@ Answer one question: does this change do what the spec asked? Bugs, security, an
 
 ## 1. Pin the diff
 
-Use the base the user names. Otherwise use the merge-base with `main`, plus uncommitted and untracked changes, since the user doesn't commit until review is done. Confirm the ref resolves and the diff isn't empty before going further.
+Use the base the user names. Otherwise inspect the current PR's target branch, then the repository's default branch if there is no PR. Ask only if inspection cannot establish an unambiguous base. Use the merge-base with that ref, plus staged, unstaged, and untracked changes. State the chosen base, confirm the ref resolves, and confirm the diff isn't empty before going further.
 
 ## 2. Find the spec
 
