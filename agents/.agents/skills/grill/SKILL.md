@@ -28,4 +28,4 @@ Never ask the user something you could look up: what the code does, what a libra
 
 ## Done
 
-The session is done when the frontier is empty and nothing is silently assumed. Summarize the settled decisions as a short list. Then confirm the user agrees before acting on any of it. If they want it captured, hand off to `spec`.
+The session is done when the frontier is empty, every factual lookup is resolved, including background research, and nothing is silently assumed. Summarize the settled decisions as a short list. Then confirm the user agrees before acting on any of it. If they want it captured, hand off to `spec`.

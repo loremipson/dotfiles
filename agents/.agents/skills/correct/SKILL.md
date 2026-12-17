@@ -29,6 +29,7 @@ Also look for:
 
 - **Navigation.** The agent took a long time to find something. A pointer in AGENTS.md or `docs/agents/` would fix it.
 - **Missing access.** It needed information it couldn't get: dev server logs, a dashboard, a schema.
+- **Unwired or broken checks.** Read the repo's lint, typecheck, and test commands and its hooks and CI jobs. Run relevant existing checks and confirm what invokes them. Report missing enforcement or a failing check before proposing a replacement.
 - **Dead weight.** Instructions in AGENTS.md or skills that changed nothing, or that a tool already enforces.
 
 ## 2. Fix each class at the highest level that works

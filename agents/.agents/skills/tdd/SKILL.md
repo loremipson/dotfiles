@@ -30,6 +30,7 @@ Writing all the tests first, then all the code, tests the shape you imagined rat
 - It survives a refactor that doesn't change behavior.
 - Its name states a capability: "member can delete own comment", not "calls deleteComment".
 - Mocks stand in only for what you can't run locally: third-party APIs, email, payment. The database, the router, and your own modules run for real.
+- Prevent mock drift: base a boundary mock's responses, errors, and side effects on an independent source of truth, such as a recorded response, the dependency's docs or types, or a contract test.
 
 Rewrite or delete a test that:
 

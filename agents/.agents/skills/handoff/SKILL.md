@@ -9,6 +9,8 @@ argument-hint: "[what the next session is for]"
 
 Write a handoff file to `$TMPDIR` (or `/tmp`), never the repo. If the user said what the next session is for, tailor it to that.
 
+Start with the date and time it was written. Tell the next agent the claims may be stale and to recheck mutable state, such as branches, PRs, and issues, before acting on it.
+
 Include:
 
 - **Goal.** What we're trying to get done, in one or two sentences.
