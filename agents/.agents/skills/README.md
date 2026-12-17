@@ -22,7 +22,7 @@ The ponytail plugin covers code size, reuse, dependencies, `/ponytail-review`, a
 | `my-voice`           | auto                      | emails and copy sent as the user                            |
 | `spec-review`        | `/spec-review`            | diff versus spec                                            |
 | `handoff`            | `/handoff`                | pass a session to a fresh agent                             |
-| `correct`            | `/correct`                | turn repeated mistakes into checks                          |
+| `correct`            | `/correct`                | turn repeated mistakes and PR comments into checks          |
 | `impeccable`         | auto, `/impeccable <cmd>` | frontend design, critique, polish, design systems           |
 
 Review a change with `/ponytail-review` for quality and `/spec-review` for scope.

@@ -5,6 +5,7 @@ tap "Giammarco-Ferranti/deja", trusted: true
 
 brew "git"
 brew "git-delta"
+brew "gh"
 brew "lazygit"
 brew "opencode-v2"
 brew "tmux"

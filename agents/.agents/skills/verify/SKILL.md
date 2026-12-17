@@ -29,6 +29,8 @@ Done when every claim from step 1 has a rung, and the safety fact reaches rung 4
 
 ## 4. Report
 
+When finishing your own task, put these results in the AGENTS.md wrap-up. Use the full report below when the user asked for verification itself.
+
 - **What it does.** Including the part the diff doesn't spell out.
 - **Proven.** Each claim, its rung, and the command or output.
 - **Unproven.** What you couldn't check and why.
