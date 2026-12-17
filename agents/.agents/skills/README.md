@@ -27,6 +27,17 @@ The ponytail plugin covers code size, reuse, dependencies, `/ponytail-review`, a
 
 Review a change with `/ponytail-review` for quality and `/spec-review` for scope.
 
+## Source reviews
+
+These are comparison baselines, not installation pins or wholesale syncs. Each review covers selected relevant skills. For the next review, compare against these revisions and append the new date, revision, and adoption decision.
+
+| Reviewed | Source snapshot | Adopted or deferred |
+| --- | --- | --- |
+| 2026-12-17 | Matt Pocock, [`61703f8`](https://github.com/mattpocock/skills/commit/61703f8f71d668e40369940cc95e0d758d02e67b) | Adopted mock-drift checks in `tdd`, timestamps and stale-state warnings in `handoff`, completed fact-finding in `grill`, and checks for unwired or broken enforcement in `correct`. |
+| 2026-12-17 | Lauren Tan's pstack, [`aa9d1df`](https://github.com/cursor/plugins/commit/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb) | No new text imported. Local skills already cover much of the guidance. Deferred `no-prose`, its evaluation workflow, and `reframe`. |
+
+The later Git authorization, test safety, React cleanup, spec readiness, review-base, and prototype-verification fixes came from a local audit, not upstream imports. Ponytail, Impeccable, and Rex were not reviewed in this pass.
+
 ## Credits
 
 Adapted from MIT-licensed work by Matt Pocock ([mattpocock/skills](https://github.com/mattpocock/skills)), Lauren Tan ([pstack](https://github.com/cursor/plugins/tree/main/pstack)), and Dietrich Gebert ([ponytail](https://github.com/DietrichGebert/ponytail)).
