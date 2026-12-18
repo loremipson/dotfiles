@@ -49,22 +49,42 @@
         ]
       }
     ],
-    "SubagentStart": [
+    "UserPromptSubmit": [
       {
         "hooks": [
           {
             "type": "command",
-            "command": "bash ~/.claude/statusline.sh agent start"
+            "command": "bash ~/.claude/statusline.sh coffee start"
           }
         ]
       }
     ],
-    "SubagentStop": [
+    "Stop": [
       {
         "hooks": [
           {
             "type": "command",
-            "command": "bash ~/.claude/statusline.sh agent stop"
+            "command": "bash ~/.claude/statusline.sh coffee stop"
+          }
+        ]
+      }
+    ],
+    "StopFailure": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/statusline.sh coffee stop"
+          }
+        ]
+      }
+    ],
+    "Interrupt": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/statusline.sh coffee stop"
           }
         ]
       }

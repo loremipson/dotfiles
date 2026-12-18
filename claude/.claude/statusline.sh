@@ -1,16 +1,24 @@
 #!/bin/bash
-# Line 1: model, folder, running subagents, ponytail level.
+# Line 1: model, folder, caffeinate state, effort level, ponytail level.
 # Line 2: context bar, tokens, 5h/7d limits, cache hit rate.
-# `statusline.sh agent start|stop` is the SubagentStart/SubagentStop hook that feeds the agent count.
+# `statusline.sh coffee start|stop` is the UserPromptSubmit/Stop hook that holds caffeinate while Claude works.
 input=$(cat)
 j() { echo "$input" | jq -r "$1 // empty"; }
-agents_dir="${TMPDIR:-/tmp}/claude-agents/$(j '.session_id')"
+pidfile="${TMPDIR:-/tmp}/claude-coffee/$(j '.session_id').pid"
 
-if [ "$1" = agent ]; then
-  id=$(j '.agent_id')
-  [ -n "$id" ] || exit 0
-  mkdir -p "$agents_dir"
-  if [ "$2" = start ]; then touch "$agents_dir/$id"; else rm -f "$agents_dir/$id"; fi
+if [ "$1" = coffee ]; then
+  [ "$(uname)" = Darwin ] || exit 0
+  [ -f "$pidfile" ] && kill "$(cat "$pidfile")" 2>/dev/null
+  rm -f "$pidfile"
+  if [ "$2" = start ]; then
+    mkdir -p "${pidfile%/*}"
+    # Hooks run under a throwaway shell, so watch the claude ancestor: caffeinate then exits with Claude even if Stop never fires.
+    p=$PPID
+    while [ "$p" -gt 1 ] && [ "$(basename "$(ps -o comm= -p "$p")")" != claude ]; do p=$(ps -o ppid= -p "$p" | tr -d ' '); done
+    [ "$p" -gt 1 ] || exit 0
+    caffeinate -i -d -w "$p" >/dev/null 2>&1 &
+    echo $! >"$pidfile"
+  fi
   exit 0
 fi
 
@@ -22,6 +30,7 @@ size=$(j '.context_window.context_window_size')
 five=$(j '.rate_limits.five_hour.used_percentage')
 week=$(j '.rate_limits.seven_day.used_percentage')
 hit=$(j '.prompt_cache.hit_ratio')
+effort=$(j '.effort.level')
 
 # green < 50, yellow < 80, red otherwise
 color() { if [ "$1" -lt 50 ]; then printf '\033[32m'; elif [ "$1" -lt 80 ]; then printf '\033[33m'; else printf '\033[31m'; fi; }
@@ -29,9 +38,17 @@ R='\033[0m'
 DIM='\033[2m'
 k() { awk -v n="$1" 'BEGIN{ if (n>=1000000) printf "%.1fM", n/1000000; else if (n>=1000) printf "%.0fk", n/1000; else printf "%d", n }'; }
 
-# Same glyphs and meter as the opencode status plugin.
-agents=$(find "$agents_dir" -type f 2>/dev/null | wc -l | tr -d ' ')
-if [ "$agents" -gt 0 ]; then a="\033[32m󰚩 ${agents}${R}"; else a="${DIM}󰚩 0${R}"; fi
+# Same glyphs and meter as the opencode status plugin; coffee is fixed at its "display" level.
+if [ -f "$pidfile" ] && kill -0 "$(cat "$pidfile")" 2>/dev/null; then c="\033[32m󰛊 ▄▄▁${R}"; else c="${DIM}󰛊 ▄▄▁${R}"; fi
+
+case "$effort" in
+low) e='▄▁▁▁▁' ;;
+medium) e='▄▄▁▁▁' ;;
+high) e='▄▄▄▁▁' ;;
+xhigh) e='▄▄▄▄▁' ;;
+max) e='▄▄▄▄▄' ;;
+*) e='▁▁▁▁▁' ;;
+esac
 
 # Ponytail's hooks write the live mode here; no file means off.
 mode=$(head -n1 "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/.ponytail-active" 2>/dev/null | tr -d '[:space:]')
@@ -42,7 +59,7 @@ ultra) meter='▄▄▄' ;;
 *) meter='▁▁▁' ;;
 esac
 
-printf '\033[36m%s\033[0m in \033[34m%s\033[0m  %b  %b\n' "${model:-Claude}" "$(basename "${dir:-$PWD}")" "$a" "${DIM}󱗁 ${meter}${R}"
+printf '\033[36m%s\033[0m in \033[34m%s\033[0m  %b  %b  %b\n' "${model:-Claude}" "$(basename "${dir:-$PWD}")" "$c" "${DIM}󰧑 ${e}${R}" "${DIM}󱗁 ${meter}${R}"
 
 line=""
 if [ -n "$used" ]; then
